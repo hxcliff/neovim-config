@@ -43,7 +43,7 @@ local on_attach = function(client, bufnr)
   end
 end
 
-local servers = { 'lua_ls', 'jsonls', 'taplo', 'lemminx', 'yamlls', 'clangd', 'html', 'cssls', 'pyright', 'ts_ls', 'dartls', 'kotlin_lsp' }
+local servers = { 'lua_ls', 'jsonls', 'taplo', 'lemminx', 'yamlls', 'clangd', 'html', 'cssls', 'pyright', 'ts_ls', 'dartls', 'kotlin_lsp', 'gopls' }
 
 for _, server in ipairs(servers) do
   vim.lsp.config(server, {
@@ -74,7 +74,7 @@ vim.g.rustaceanvim = {
     default_settings = {
       ['rust-analyzer'] = {
         cargo = {
-          -- target = 'x86_64-pc-windows-msvc'
+          -- target = 'i686-pc-windows-msvc'
         }
       }
     }

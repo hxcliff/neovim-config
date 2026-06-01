@@ -5,5 +5,5 @@ mason.setup({})
 
 mason_lspconfig.setup({
   automatic_enable = false,
-  ensure_installed = { 'jdtls', 'lemminx', 'lua_ls', 'jsonls', 'taplo', 'yamlls', 'html', 'cssls', 'ts_ls', 'clangd', 'rust_analyzer', 'pyright', 'kotlin_lsp' }
+  ensure_installed = { 'jdtls', 'lemminx', 'lua_ls', 'jsonls', 'taplo', 'yamlls', 'html', 'cssls', 'ts_ls', 'clangd', 'rust_analyzer', 'pyright', 'kotlin_lsp', 'gopls' }
 })
