@@ -42,7 +42,11 @@ require('lazy').setup({
       require('treesitter-context').setup({})
     end
   },
-  'folke/flash.nvim',
+  'neovim/nvim-lspconfig',
+  {
+    'folke/flash.nvim',
+    event = "VeryLazy"
+  },
   {
     'PHSix/faster.nvim',
     event = { 'VimEnter *' },
@@ -53,10 +57,10 @@ require('lazy').setup({
   },
   {
     'nvim-telescope/telescope.nvim',
+    version = '*',
     dependencies = 'nvim-lua/plenary.nvim'
   },
   'nvim-telescope/telescope-ui-select.nvim',
-  'neovim/nvim-lspconfig',
   {
     'saghen/blink.cmp',
     lazy = false,
@@ -93,12 +97,8 @@ require('lazy').setup({
   },
   'famiu/bufdelete.nvim',
   {
-    'pmizio/typescript-tools.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' }
-  },
-  {
     'mrcjkb/rustaceanvim',
-    version = '^6',
+    version = '^9',
     lazy = false
   },
   {
@@ -153,14 +153,5 @@ require('lazy').setup({
     'MeanderingProgrammer/render-markdown.nvim',
     ft = { 'markdown' },
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }
-  },
-  'mfussenegger/nvim-jdtls',
-  {
-    'nvim-flutter/flutter-tools.nvim',
-    lazy = false,
-    dependencies = {
-      'nvim-lua/plenary.nvim'
-    },
-    config = true
   }
 })
