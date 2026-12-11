@@ -1,18 +1,13 @@
 local lualine = require('lualine')
 
-local colors = {
-  bg = '#202328',
-  fg = '#bbc2cf',
-  yellow = '#ECBE7B',
-  cyan = '#008080',
-  darkblue = '#081633',
-  green = '#98be65',
-  orange = '#FF8800',
-  violet = '#a9a1e1',
-  magenta = '#c678dd',
-  blue = '#51afef',
-  red = '#ec5f67'
-}
+local vampire = require('vampire')
+
+-- 每次重绘都从当前色板取色, 所以切换亮暗后跟着变
+local function tint(name, bold)
+  return function()
+    return { fg = vampire.palette()[name], gui = bold and 'bold' or nil }
+  end
+end
 
 local conditions = {
   buffer_not_empty = function() return vim.fn.empty(vim.fn.expand('%:t')) ~= 1 end,
@@ -28,7 +23,7 @@ local config = {
   options = {
     component_separators = '',
     section_separators = '',
-    theme = 'catppuccin-nvim'
+    theme = 'vampire'
   },
   extensions = { 'neo-tree', 'toggleterm', 'quickfix', 'lazy' },
   sections = {
@@ -53,32 +48,33 @@ local function ins_left(component) table.insert(config.sections.lualine_c, compo
 
 local function ins_right(component) table.insert(config.sections.lualine_x, component) end
 
-ins_left { function() return '▊' end, color = { fg = colors.blue }, padding = { left = 0, right = 1 } }
+ins_left { function() return '▊' end, color = tint('purple'), padding = { left = 0, right = 1 } }
 
 ins_left {
   function() return '' end,
   color = function()
+    local p = vampire.palette()
     local mode_color = {
-      n = colors.red,
-      i = colors.green,
-      v = colors.blue,
-      [''] = colors.blue,
-      V = colors.blue,
-      c = colors.magenta,
-      no = colors.red,
-      s = colors.orange,
-      S = colors.orange,
-      [''] = colors.orange,
-      ic = colors.yellow,
-      R = colors.violet,
-      Rv = colors.violet,
-      cv = colors.red,
-      ce = colors.red,
-      r = colors.cyan,
-      rm = colors.cyan,
-      ['r?'] = colors.cyan,
-      ['!'] = colors.red,
-      t = colors.red
+      n = p.red,
+      i = p.green,
+      v = p.purple,
+      [''] = p.purple,
+      V = p.purple,
+      c = p.pink,
+      no = p.red,
+      s = p.orange,
+      S = p.orange,
+      [''] = p.orange,
+      ic = p.yellow,
+      R = p.purple,
+      Rv = p.purple,
+      cv = p.red,
+      ce = p.red,
+      r = p.cyan,
+      rm = p.cyan,
+      ['r?'] = p.cyan,
+      ['!'] = p.red,
+      t = p.red
     }
     return { fg = mode_color[vim.fn.mode()] }
   end,
@@ -90,7 +86,7 @@ ins_left { 'filesize', cond = conditions.buffer_not_empty }
 ins_left {
   'filename',
   cond = conditions.buffer_not_empty,
-  color = { fg = colors.magenta, gui = 'bold' }
+  color = tint('pink', true)
 }
 
 ins_left { 'location' }
@@ -98,11 +94,7 @@ ins_left { 'location' }
 ins_left {
   'diagnostics',
   sources = { 'nvim_diagnostic' },
-  symbols = { error = ' ', warn = ' ' },
-  diagnostics_color = {
-    color_error = { fg = colors.red },
-    color_warn = { fg = colors.yellow }
-  }
+  symbols = { error = ' ', warn = ' ' }
 }
 
 ins_left { function() return '%=' end }
@@ -111,29 +103,24 @@ ins_right {
   'o:encoding',
   fmt = string.upper,
   cond = conditions.hide_in_width,
-  color = { fg = colors.green, gui = 'bold' }
+  color = tint('green', true)
 }
 
 ins_right {
   'fileformat',
   fmt = string.upper,
   icons_enabled = false,
-  color = { fg = colors.green, gui = 'bold' }
+  color = tint('green', true)
 }
 
-ins_right { 'branch', icon = '', color = { fg = colors.violet, gui = 'bold' } }
+ins_right { 'branch', icon = '', color = tint('purple', true) }
 
 ins_right {
   'diff',
   symbols = { added = ' ', modified = ' ', removed = ' ' },
-  diff_color = {
-    added = { fg = colors.green },
-    modified = { fg = colors.orange },
-    removed = { fg = colors.red }
-  },
   cond = conditions.hide_in_width
 }
 
-ins_right { function() return '▊' end, color = { fg = colors.blue }, padding = { left = 1 } }
+ins_right { function() return '▊' end, color = tint('purple'), padding = { left = 1 } }
 
 lualine.setup(config)

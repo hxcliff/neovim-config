@@ -13,6 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require('basic')
 require('keybindings')
+vim.cmd.colorscheme('vampire')
 
 require('plugins')
 require('plugin_config/bufferline')

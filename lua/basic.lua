@@ -1,5 +1,3 @@
-vim.o.background = 'dark'
-
 -- utf8
 vim.g.encoding = 'utf-8'
 vim.o.fileencoding = 'utf-8'
@@ -101,6 +99,14 @@ vim.api.nvim_create_autocmd('FileType', {
 
 vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter' }, {
   command = 'checktime',
+})
+
+-- 'background' 由 nvim 启动时向终端问背景色决定, 终端随系统切换亮暗后
+-- nvim 不会再问, 所以回到 nvim 时重新问一次, nvim 自带的处理会随之更新它
+vim.api.nvim_create_autocmd('FocusGained', {
+  callback = function()
+    vim.api.nvim_ui_send('\027]11;?\007')
+  end,
 })
 
 vim.opt.clipboard = ""
